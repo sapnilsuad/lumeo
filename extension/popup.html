@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumeo</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img class="brand-logo" src="assets/lumeo-logo.png" alt="Lumeo - Own the spotlight">
+      </div>
+      <div class="status-pill" id="status-pill">
+        <span class="status-indicator"></span>
+        <span id="status-text">Checking...</span>
+      </div>
+    </header>
+
+    <!-- Active Presentation Tab Indicator -->
+    <div id="tab-banner" class="active-tab-banner">
+      <span class="tab-indicator" id="tab-indicator"></span>
+      <span id="tab-title" class="tab-text">Detecting active slide tab...</span>
+    </div>
+
+    <!-- Protected Page Warning (Only shown on chrome:// etc) -->
+    <div id="protected-warning" class="warning-banner hidden">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>Switch to any presentation tab (Gamma, Canva, PowerPoint, Google Slides, etc.) to control it.</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-body">
+      <!-- 4-Digit Room Code Card -->
+      <section class="code-section">
+        <label class="section-label">Room Pairing Code</label>
+        <div class="code-box">
+          <div class="code-digits" id="room-code-display">----</div>
+          <button id="btn-refresh-code" class="icon-button" title="Generate New Room Code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- QR Code Section -->
+      <section class="qr-section">
+        <div class="qr-wrapper">
+          <div id="qrcode-container" class="qrcode-box"></div>
+        </div>
+        <p class="qr-caption">Scan with mobile camera to auto-connect</p>
+      </section>
+
+      <!-- Host URL Settings Accordion / Input -->
+      <section class="config-section">
+        <div class="config-toggle" id="config-toggle">
+          <span>⚙️ Mobile App URL</span>
+          <svg id="config-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="config-body hidden" id="config-body">
+          <input type="text" id="mobile-url-input" placeholder="https://your-domain.com/web/" />
+          <button id="btn-save-url" class="btn-secondary">Update QR</button>
+        </div>
+      </section>
+
+      <!-- Direct Test Controls -->
+      <section class="test-controls">
+        <button id="btn-test-prev" class="btn-test" title="Simulate Previous Slide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          PREV
+        </button>
+        <button id="btn-test-next" class="btn-test btn-primary" title="Simulate Next Slide">
+          NEXT
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Present Mode / Fullscreen Button -->
+      <button id="btn-test-present" class="btn-fullscreen-trigger" title="Toggle Fullscreen / Present Mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+        Full Screen Present 
+      </button>
+
+      <!-- Bottom Action Row: Copy Link & Disconnect -->
+      <div class="bottom-actions">
+        <button id="btn-copy-link" class="btn-share">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy Link
+        </button>
+        <button id="btn-disconnect" class="btn-disconnect hidden" title="Disconnect Mobile & Reset Session">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+            <line x1="12" y1="2" x2="12" y2="12"></line>
+          </svg>
+          Disconnect
+        </button>
+      </div>
+    </main>
+
+    <!-- Toast message for copy confirmation -->
+    <div id="popup-toast" class="popup-toast">Link copied to clipboard!</div>
+  </div>
+
+  <script src="libs/qrcode.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
